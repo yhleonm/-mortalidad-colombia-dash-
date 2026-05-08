@@ -26,11 +26,11 @@ colombia_geojson = r.json()
 print("Cargando Divipola...")
 divipola_path = os.path.join("data", "Divipola_CE_.xlsx")
 df_divi = pd.read_excel(divipola_path, usecols=['COD_DEPARTAMENTO', 'DEPARTAMENTO', 'COD_MUNICIPIO', 'MUNICIPIO'])
-df_divi['COD_DEPARTAMENTO'] = df_divi['COD_DEPARTAMENTO'].astype(str).str.zfill(2)
-df_divi['COD_MUNICIPIO'] = df_divi['COD_MUNICIPIO'].astype(str).str.zfill(5)
-# Eliminar duplicados de divipola para tener un mapeo unico
-df_deptos = df_divi[['COD_DEPARTAMENTO', 'DEPARTAMENTO']].drop_duplicates().set_index('COD_DEPARTAMENTO')
-df_mupios = df_divi[['COD_MUNICIPIO', 'MUNICIPIO']].drop_duplicates().set_index('COD_MUNICIPIO')
+df_divi['COD_DEPARTAMENTO_STR'] = df_divi['COD_DEPARTAMENTO'].astype(str).str.zfill(2)
+df_divi['COD_MUNICIPIO_STR'] = df_divi['COD_DEPARTAMENTO_STR'] + df_divi['COD_MUNICIPIO'].astype(str).str.zfill(3)
+# Eliminar duplicados de divipola asegurando que el índice (código) sea único
+df_deptos = df_divi[['COD_DEPARTAMENTO_STR', 'DEPARTAMENTO']].drop_duplicates(subset=['COD_DEPARTAMENTO_STR']).set_index('COD_DEPARTAMENTO_STR')
+df_mupios = df_divi[['COD_MUNICIPIO_STR', 'MUNICIPIO']].drop_duplicates(subset=['COD_MUNICIPIO_STR']).set_index('COD_MUNICIPIO_STR')
 
 # Cargar datos de Mortalidad (Anexo 1)
 print("Cargando Anexo 1 (Mortalidad)...")
@@ -44,8 +44,8 @@ print("Cargando Anexo 2 (Causas)...")
 anexo2_path = os.path.join("data", "Anexo2.CodigosDeMuerte_CE_15-03-23.xlsx")
 # Saltamos las primeras 7 filas porque allí empiezan los encabezados
 df_causas = pd.read_excel(anexo2_path, skiprows=7)
-# Nos quedamos con los códigos de 3 caracteres y su descripción
-df_causas_3 = df_causas[['Cdigo de la CIE-10 tres caracteres', 'Descripcin  de cdigos mortalidad a tres caracteres']].dropna()
+# Nos quedamos con los códigos de 3 caracteres y su descripción (columnas índice 2 y 3)
+df_causas_3 = df_causas.iloc[:, [2, 3]].dropna()
 df_causas_3.columns = ['COD_3', 'DESCRIPCION']
 df_causas_3['COD_3'] = df_causas_3['COD_3'].astype(str).str.strip()
 df_causas_3 = df_causas_3.drop_duplicates(subset=['COD_3']).set_index('COD_3')
@@ -68,17 +68,17 @@ df['COD_MUERTE_3'] = df['COD_MUERTE'].str[:3]
 def map_grupo_edad(cod):
     try:
         cod = int(cod)
-        if 0 <= cod <= 4: return "Mortalidad neonatal (0-4)"
-        elif 5 <= cod <= 6: return "Mortalidad infantil (5-6)"
-        elif 7 <= cod <= 8: return "Primera infancia (7-8)"
-        elif 9 <= cod <= 10: return "Niñez (9-10)"
-        elif cod == 11: return "Adolescencia (11)"
-        elif 12 <= cod <= 13: return "Juventud (12-13)"
-        elif 14 <= cod <= 16: return "Adultez temprana (14-16)"
-        elif 17 <= cod <= 19: return "Adultez intermedia (17-19)"
-        elif 20 <= cod <= 24: return "Vejez (20-24)"
-        elif 25 <= cod <= 28: return "Longevidad (25-28)"
-        elif cod == 29: return "Edad desconocida (29)"
+        if 0 <= cod <= 4: return "Mortalidad neonatal (Menor de 1 mes)"
+        elif 5 <= cod <= 6: return "Mortalidad infantil (1 a 11 meses)"
+        elif 7 <= cod <= 8: return "Primera infancia (1 a 4 años)"
+        elif 9 <= cod <= 10: return "Niñez (5 a 14 años)"
+        elif cod == 11: return "Adolescencia (15 a 19 años)"
+        elif 12 <= cod <= 13: return "Juventud (20 a 29 años)"
+        elif 14 <= cod <= 16: return "Adultez temprana (30 a 44 años)"
+        elif 17 <= cod <= 19: return "Adultez intermedia (45 a 59 años)"
+        elif 20 <= cod <= 24: return "Vejez (60 a 84 años)"
+        elif 25 <= cod <= 28: return "Longevidad (85 a 100+ años)"
+        elif cod == 29: return "Edad desconocida (Sin información)"
         else: return "Desconocido"
     except:
         return "Desconocido"
@@ -134,8 +134,9 @@ fig_lineas = px.line(df_mes, x='Mes_Nombre', y='Total', markers=True, color_disc
 fig_lineas = update_layout_premium(fig_lineas)
 fig_lineas.update_layout(xaxis_title="Mes", yaxis_title="Total de Muertes")
 
-# 3. Gráfico de barras: Top 5 ciudades más violentas (Homicidios X95)
-df_violencia = df[df['COD_MUERTE'].str.startswith('X95', na=False)]
+# 3. Gráfico de barras: Top 5 ciudades más violentas (Homicidios Armas Fuego)
+# Incluimos X93, X94, X95 (Todas las agresiones con arma de fuego y no especificadas)
+df_violencia = df[df['COD_MUERTE'].str.startswith(('X93', 'X94', 'X95'), na=False)]
 df_ciudades_violentas = df_violencia.groupby('MUNICIPIO').size().reset_index(name='Casos').sort_values('Casos', ascending=False).head(5)
 fig_barras_violencia = px.bar(
     df_ciudades_violentas, x='MUNICIPIO', y='Casos', color='Casos', 
@@ -153,6 +154,7 @@ fig_pie_menor = px.pie(
     color_discrete_sequence=px.colors.sequential.Teal
 )
 fig_pie_menor = update_layout_premium(fig_pie_menor)
+fig_pie_menor.update_traces(textinfo='label+value')
 
 # 5. Tabla: Top 10 causas de muerte
 df_causas_top = df.groupby('COD_MUERTE_3').size().reset_index(name='Total Casos').sort_values('Total Casos', ascending=False).head(10)
@@ -175,9 +177,9 @@ fig_barras_sexo.update_layout(xaxis={'categoryorder':'total descending'}, xaxis_
 # 7. Histograma: Distribución de muertes por categoría de edad
 # Ordenar las categorías lógicamente
 orden_edades = [
-    "Mortalidad neonatal (0-4)", "Mortalidad infantil (5-6)", "Primera infancia (7-8)",
-    "Niñez (9-10)", "Adolescencia (11)", "Juventud (12-13)", "Adultez temprana (14-16)",
-    "Adultez intermedia (17-19)", "Vejez (20-24)", "Longevidad (25-28)", "Edad desconocida (29)", "Desconocido"
+    "Mortalidad neonatal (Menor de 1 mes)", "Mortalidad infantil (1 a 11 meses)", "Primera infancia (1 a 4 años)",
+    "Niñez (5 a 14 años)", "Adolescencia (15 a 19 años)", "Juventud (20 a 29 años)", "Adultez temprana (30 a 44 años)",
+    "Adultez intermedia (45 a 59 años)", "Vejez (60 a 84 años)", "Longevidad (85 a 100+ años)", "Edad desconocida (Sin información)", "Desconocido"
 ]
 fig_hist_edad = px.histogram(
     df, x='CATEGORIA_EDAD', category_orders={"CATEGORIA_EDAD": orden_edades},

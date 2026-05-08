@@ -91,11 +91,32 @@ Si deseas clonar el repositorio y ejecutar la aplicación en tu computadora loca
 5. Abre tu navegador y dirígete a `http://127.0.0.1:8050/`.
 
 ## Visualizaciones con explicaciones de los resultados
-La aplicación integra gráficos interactivos que revelan hallazgos clave:
-1. **Mapa de Distribución de Muertes**: Permite visualizar espacialmente qué departamentos concentran la mayor cantidad de decesos. Regiones más pobladas como Antioquia o Bogotá D.C. tienden a presentar colores más intensos, evidenciando una correlación directa entre densidad demográfica y volumen de mortalidad.
-2. **Top 10 Principales Causas de Muerte (Tabla)**: Ordena los diagnósticos CIE-10 más frecuentes. Frecuentemente, enfermedades del sistema circulatorio e isquémicas del corazón lideran estas estadísticas, lo cual es vital para políticas de salud pública.
-3. **Evolución de Muertes por Mes (Líneas)**: Muestra la estacionalidad de las muertes a lo largo del año. Permite detectar si hubo picos inusuales en ciertos meses.
-4. **Distribución por Ciclo de Vida (Histograma)**: Agrupa la mortalidad en categorías etarias. Se evidencia claramente que la concentración de decesos ocurre predominantemente en la etapa de 'Vejez' (60 a 84 años) y 'Longevidad'.
-5. **Top 5 Ciudades Más Violentas (Barras)**: Filtra los códigos X95 (agresiones con armas de fuego). Revela las zonas críticas que requieren mayor intervención de seguridad ciudadana, típicamente capitales de departamento o municipios con históricos conflictos.
-6. **Top 10 Ciudades con Menor Número de Muertes (Circular)**: Refleja los municipios con menor reporte absoluto, frecuentemente municipios con poblaciones muy reducidas.
-7. **Muertes por Sexo en Cada Departamento (Barras Apiladas)**: Compara las proporciones de muertes entre hombres y mujeres. Destaca departamentos donde la brecha de mortalidad masculina frente a la femenina es mucho más pronunciada, en parte relacionada con externalidades como violencias.
+
+Para visualizar correctamente estas imágenes en el repositorio, asegúrate de guardar las capturas de pantalla en la misma carpeta del proyecto con los nombres `dashboard_1.png` y `dashboard_2.png`.
+
+![Dashboard Parte 1](dashboard_1.png)
+
+### 1. Mapa: Distribución Total de Muertes por Departamento
+El mapa coroplético evidencia una alta concentración de mortalidad en la región Andina y Pacífica. Departamentos como **Antioquia, Valle del Cauca y Bogotá D.C.** se iluminan en tonos amarillos y verdes claros, indicando el mayor volumen absoluto de muertes (superando los 30k casos). Esto tiene una correlación directa con la densidad demográfica de estas regiones, siendo las zonas más pobladas del país. Las regiones periféricas (Amazonía, Orinoquía) muestran colores oscuros, reflejando su baja población.
+
+### 2. Tabla: Top 10 Principales Causas de Muerte
+El análisis clínico demuestra que las enfermedades crónicas no transmisibles lideran la mortalidad en Colombia. El **Infarto Agudo del Miocardio** es, por un amplio margen, la causa principal con **35,323 casos**. Le siguen las **Enfermedades Pulmonares Obstructivas Crónicas (EPOC)** con 15,804 casos. Es alarmante observar que la tercera causa a nivel nacional es externa y violenta: agresiones con armas de fuego (9,273 casos), superando a varios tipos de cáncer (estómago, pulmón, próstata) e incluso a la neumonía y diabetes.
+
+### 3. Gráfico de Líneas: Evolución de Muertes por Mes
+La serie de tiempo revela una clara estacionalidad. Se observan **picos de mortalidad en los meses de enero, julio y diciembre** (superando las 21k muertes), lo cual podría estar correlacionado con temporadas vacacionales (mayor accidentabilidad y violencia) o picos epidemiológicos respiratorios a mitad y fin de año. Febrero presenta el valle más pronunciado, en parte por tener menos días.
+
+### 4. Histograma: Distribución por Ciclo de Vida
+El gráfico de distribución etaria muestra la curva natural del ciclo biológico. El inmenso pico de mortalidad se ubica en la **Vejez (60 a 84 años)**, sobrepasando las 100,000 muertes, seguido por la Longevidad (85 a 100+ años). Sin embargo, se nota un crecimiento acelerado y anómalo a partir de la etapa de "Juventud (20 a 29 años)" hasta la "Adultez intermedia", un patrón atípico en países desarrollados, explicado principalmente por causas externas (homicidios y accidentes de tránsito) que afectan a la población joven y adulta en edad productiva.
+
+---
+
+![Dashboard Parte 2](dashboard_2.png)
+
+### 5. Gráfico de Barras: Top 5 Ciudades Más Violentas (Armas de Fuego)
+Al aislar las causas de muerte violenta (códigos X93, X94, X95), el gráfico de barras expone las ciudades con la situación de seguridad más crítica. **Santiago de Cali** encabeza dramáticamente la lista con **971 homicidios** por arma de fuego en 2019. Le siguen muy por debajo **Bogotá D.C. (601)**, **Medellín (428)**, **Barranquilla (260)** y **San José de Cúcuta (206)**. Es notable que Cali, a pesar de tener mucha menos población que Bogotá, la supera por un margen superior al 60% en este indicador específico.
+
+### 6. Gráfico Circular: Top 10 Ciudades con Menor Número de Muertes
+El gráfico pastel muestra municipios como **El Encanto, Alto Baudó, Nuquí, La Tola, Taraira**, entre otros, cada uno representando un 10% del top 10. Al ver el valor absoluto (1 muerte en todo el año), deducimos que son poblaciones o corregimientos departamentales extremadamente remotos, ubicados en regiones selváticas (Amazonas, Chocó, Vaupés), con poblaciones totales ínfimas. Estadísticamente, es el resultado esperado para áreas casi despobladas.
+
+### 7. Barras Apiladas: Comparación de Muertes por Sexo en Cada Departamento
+Esta visualización permite comparar la proporción demográfica por género. En absolutamente todos los departamentos con alto volumen de muertes (Bogotá, Antioquia, Valle del Cauca), **la barra de Hombres (color rojo/naranja) es visiblemente superior a la de Mujeres (color azul)**. Esta "sobremortalidad masculina" se explica no solo por factores biológicos, sino también sociales, dado que los hombres en Colombia están mucho más expuestos a las principales causas de muerte externa (homicidios, como se vio en Cali, y accidentes laborales o de tránsito).
