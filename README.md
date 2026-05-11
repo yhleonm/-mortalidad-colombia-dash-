@@ -41,9 +41,10 @@ Render es una plataforma PaaS (Platform as a Service) gratuita y fácil de usar.
 
 ### Paso 1: Subir el código a GitHub
 
-1. Entra a tu cuenta de GitHub (https://github.com) y haz clic en el botón verde **"New"** (o "New repository").
+1. Entra a tu cuenta de GitHub (<https://github.com>) y haz clic en el botón verde **"New"** (o "New repository").
 2. Nombra tu repositorio (ejemplo: `mortalidad-colombia-dash`), déjalo como **Público** (Public) y haz clic en **"Create repository"**.
-3. En tu computador, abre la terminal o línea de comandos, ve a la carpeta del proyecto (`actividad_4`) y ejecuta estos comandos (uno por uno):
+3. En tu computador, abre la terminal o línea de comandos, ve a la carpeta del proyecto  y ejecuta estos comandos (uno por uno):
+
    ```bash
    git init
    git add .
@@ -66,16 +67,16 @@ Render es una plataforma PaaS (Platform as a Service) gratuita y fácil de usar.
 
 Llena el formulario con la siguiente configuración:
 
-- **Name**: `dashboard-mortalidad-tuapellido` (o el que prefieras).
+- **Name**: -mortalidad-colombia_dash_yhleonm.
 - **Region**: Selecciona cualquiera (ej. `US East (Ohio)`).
 - **Branch**: `main`.
 - **Runtime**: `Python 3`.
 - **Build Command**: `pip install -r requirements.txt`.
 - **Start Command**: `gunicorn app:server`. *(Esto es crucial: le dice a Render que use gunicorn para lanzar la variable `server` que definimos en `app.py`)*.
-- **Instance Type**: Selecciona **"Free"** ($0/month).
+- **Instance Type**: **"Free"** ($0/month).
 
-5. Haz clic en el botón **"Create Web Service"** en la parte inferior.
-6. ¡Listo! Render empezará a instalar las librerías y a desplegar tu app. En unos minutos, verás un mensaje verde de `Live` y te proporcionará un enlace (URL) en la parte superior izquierda (ejemplo: `https://dashboard-mortalidad-xyz.onrender.com`). Esa es la URL que entregarás en la actividad.
+1. Clic **"Create Web Service"** en la parte inferior.
+2. ¡Listo! esperar el verde de `Live`
 
 ## Software
 
@@ -89,21 +90,29 @@ Llena el formulario con la siguiente configuración:
 Si deseas clonar el repositorio y ejecutar la aplicación en tu computadora local:
 
 1. Clona el repositorio:
+
    ```bash
-   git clone https://github.com/TU_USUARIO/mortalidad-colombia-dash.git
+   https://github.com/yhleonm/-mortalidad-colombia-dash-.git
    ```
+
 2. Accede a la carpeta:
+
    ```bash
    cd mortalidad-colombia-dash
    ```
+
 3. Instala los requerimientos:
+
    ```bash
    pip install -r requirements.txt
    ```
+
 4. Ejecuta la aplicación:
+
    ```bash
    python app.py
    ```
+
 5. Abre tu navegador y dirígete a `http://127.0.0.1:8050/`.
 
 ## Visualizaciones con explicaciones de los resultados
